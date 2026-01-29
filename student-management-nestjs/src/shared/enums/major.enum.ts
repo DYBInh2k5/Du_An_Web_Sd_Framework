@@ -1,0 +1,16 @@
+export enum Major {
+  COMPUTER_SCIENCE = 'Computer Science',
+  SOFTWARE_ENGINEERING = 'Software Engineering',
+  INFORMATION_TECHNOLOGY = 'Information Technology',
+  DATA_SCIENCE = 'Data Science',
+  CYBERSECURITY = 'Cybersecurity',
+  ARTIFICIAL_INTELLIGENCE = 'Artificial Intelligence',
+  BUSINESS_ADMINISTRATION = 'Business Administration',
+  MARKETING = 'Marketing',
+  FINANCE = 'Finance',
+  ACCOUNTING = 'Accounting',
+  MECHANICAL_ENGINEERING = 'Mechanical Engineering',
+  ELECTRICAL_ENGINEERING = 'Electrical Engineering',
+  CIVIL_ENGINEERING = 'Civil Engineering',
+  CHEMICAL_ENGINEERING = 'Chemical Engineering',
+}

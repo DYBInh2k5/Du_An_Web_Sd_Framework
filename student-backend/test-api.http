@@ -1,0 +1,146 @@
+# Student Management API Test File
+# Use with REST Client extension in VS Code
+
+### Variables
+@baseUrl = http://localhost:5000/api
+@token = your_jwt_token_here
+
+### Health Check
+GET http://localhost:5000
+
+### Register Admin User
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Admin User",
+  "email": "admin@school.edu.vn",
+  "password": "Admin123",
+  "role": "admin"
+}
+
+### Register Teacher
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Giáo viên Nguyễn",
+  "email": "teacher@school.edu.vn",
+  "password": "Teacher123",
+  "role": "teacher"
+}
+
+### Login Admin
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@school.edu.vn",
+  "password": "Admin123"
+}
+
+### Login Teacher
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "teacher@school.edu.vn",
+  "password": "Teacher123"
+}
+
+### Get Current User
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{token}}
+
+### Create Student
+POST {{baseUrl}}/students
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Nguyễn Văn An",
+  "email": "an.nguyen@student.edu.vn",
+  "phone": "0901234567",
+  "major": "Công nghệ thông tin",
+  "year": 3,
+  "gpa": 3.5,
+  "gender": "Nam",
+  "dateOfBirth": "2001-05-15",
+  "address": {
+    "city": "Hà Nội",
+    "province": "Hà Nội"
+  }
+}
+
+### Get All Students
+GET {{baseUrl}}/students
+Authorization: Bearer {{token}}
+
+### Get Students with Search
+GET {{baseUrl}}/students?search=Nguyễn&limit=5
+Authorization: Bearer {{token}}
+
+### Get Students by Major
+GET {{baseUrl}}/students?major=Công nghệ thông tin
+Authorization: Bearer {{token}}
+
+### Get Students with Pagination
+GET {{baseUrl}}/students?page=1&limit=2&sort=-gpa
+Authorization: Bearer {{token}}
+
+### Get Single Student
+GET {{baseUrl}}/students/STUDENT_ID_HERE
+Authorization: Bearer {{token}}
+
+### Update Student
+PUT {{baseUrl}}/students/STUDENT_ID_HERE
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "gpa": 3.7,
+  "year": 4
+}
+
+### Get Top Students
+GET {{baseUrl}}/students/top/5
+Authorization: Bearer {{token}}
+
+### Get Students by Major (route)
+GET {{baseUrl}}/students/major/Công nghệ thông tin
+Authorization: Bearer {{token}}
+
+### Add Note to Student
+POST {{baseUrl}}/students/STUDENT_ID_HERE/notes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "content": "Sinh viên có tiến bộ tốt trong học tập"
+}
+
+### Get Statistics
+GET {{baseUrl}}/students/stats
+Authorization: Bearer {{token}}
+
+### Delete Student (Admin only)
+DELETE {{baseUrl}}/students/STUDENT_ID_HERE
+Authorization: Bearer {{token}}
+
+### Get All Users (Admin only)
+GET {{baseUrl}}/users
+Authorization: Bearer {{token}}
+
+### Update Password
+PUT {{baseUrl}}/auth/updatepassword
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "currentPassword": "Admin123",
+  "newPassword": "NewAdmin123"
+}
+
+### Logout
+GET {{baseUrl}}/auth/logout
+Authorization: Bearer {{token}}

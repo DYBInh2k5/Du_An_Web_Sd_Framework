@@ -1,0 +1,113 @@
+Subject: Student Enrollment Confirmation - {{name}}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Enrollment Confirmation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            background-color: #10b981;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px 8px 0 0;
+        }
+        .content {
+            background-color: #f0fdf4;
+            padding: 30px;
+            border-radius: 0 0 8px 8px;
+        }
+        .info-box {
+            background-color: white;
+            border: 1px solid #d1fae5;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e5e7eb;
+            color: #6b7280;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎓 Enrollment Confirmation</h1>
+    </div>
+    
+    <div class="content">
+        <h2>Congratulations {{capitalize name}}!</h2>
+        
+        <p>Your enrollment in the Student Management System has been successfully confirmed.</p>
+        
+        <div class="info-box">
+            <h3>📋 Student Information</h3>
+            <table style="width: 100%; border-collapse: collapse;">
+                <tr>
+                    <td style="padding: 8px 0; font-weight: bold;">Student ID:</td>
+                    <td style="padding: 8px 0;">{{studentId}}</td>
+                </tr>
+                <tr>
+                    <td style="padding: 8px 0; font-weight: bold;">Full Name:</td>
+                    <td style="padding: 8px 0;">{{capitalize name}}</td>
+                </tr>
+                <tr>
+                    <td style="padding: 8px 0; font-weight: bold;">Major:</td>
+                    <td style="padding: 8px 0;">{{major}}</td>
+                </tr>
+                <tr>
+                    <td style="padding: 8px 0; font-weight: bold;">Academic Year:</td>
+                    <td style="padding: 8px 0;">Year {{year}}</td>
+                </tr>
+                <tr>
+                    <td style="padding: 8px 0; font-weight: bold;">Enrollment Date:</td>
+                    <td style="padding: 8px 0;">{{formatDate enrollmentDate 'DD/MM/YYYY'}}</td>
+                </tr>
+            </table>
+        </div>
+        
+        <h3>📚 What's Next?</h3>
+        <ul>
+            <li>Access your student portal with your credentials</li>
+            <li>Review your course schedule and requirements</li>
+            <li>Connect with your academic advisor</li>
+            <li>Join student orientation programs</li>
+            <li>Explore campus resources and facilities</li>
+        </ul>
+        
+        <h3>📞 Important Contacts</h3>
+        <ul>
+            <li><strong>Academic Office:</strong> academic@university.edu</li>
+            <li><strong>Student Services:</strong> services@university.edu</li>
+            <li><strong>Technical Support:</strong> support@university.edu</li>
+        </ul>
+        
+        <p>We're excited to have you as part of our academic community. If you have any questions about your enrollment or need assistance, please don't hesitate to reach out.</p>
+        
+        <p>Welcome aboard and best of luck with your studies!</p>
+        
+        <p>Best regards,<br>
+        The Academic Affairs Office<br>
+        Student Management System</p>
+    </div>
+    
+    <div class="footer">
+        <p>This confirmation was sent to {{to}} regarding student enrollment.</p>
+        <p>Keep this email for your records.</p>
+    </div>
+</body>
+</html>

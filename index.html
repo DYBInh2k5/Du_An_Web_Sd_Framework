@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giới thiệu bản thân - Web Developer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">MyPortfolio</div>
+            <ul class="nav-menu">
+                <li><a href="#about">Giới thiệu</a></li>
+                <li><a href="#skills">Kỹ năng</a></li>
+                <li><a href="#register">Đăng ký</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Xin chào! Tôi là <span class="highlight">Web Developer</span></h1>
+            <p>Đam mê tạo ra những trải nghiệm web tuyệt vời</p>
+            <button class="cta-btn" onclick="scrollToSection('about')">Tìm hiểu thêm</button>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2>Về tôi</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Tôi là một web developer đam mê công nghệ, luôn học hỏi và cập nhật những xu hướng mới nhất trong ngành.</p>
+                    <p>Với kinh nghiệm trong HTML, CSS, JavaScript và các framework hiện đại, tôi tạo ra những website responsive và user-friendly.</p>
+                </div>
+                <div class="about-image">
+                    <div class="placeholder-avatar">👨‍💻</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <h2>Kỹ năng</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>Frontend</h3>
+                    <ul>
+                        <li>HTML5 & CSS3</li>
+                        <li>JavaScript ES6+</li>
+                        <li>React.js</li>
+                        <li>Vue.js</li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <h3>Backend</h3>
+                    <ul>
+                        <li>Node.js</li>
+                        <li>Express.js</li>
+                        <li>Python Django</li>
+                        <li>RESTful API</li>
+                    </ul>
+                </div>
+                <div class="skill-card">
+                    <h3>Tools</h3>
+                    <ul>
+                        <li>Git & GitHub</li>
+                        <li>VS Code</li>
+                        <li>Docker</li>
+                        <li>AWS</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Form -->
+    <section id="register" class="register">
+        <div class="container">
+            <h2>Đăng ký nhận thông tin</h2>
+            <form id="registrationForm" class="form">
+                <div class="form-group">
+                    <label for="fullName">Họ và tên *</label>
+                    <input type="text" id="fullName" name="fullName" required>
+                    <span class="error-message" id="fullNameError"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" required>
+                    <span class="error-message" id="emailError"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Số điện thoại</label>
+                    <input type="tel" id="phone" name="phone">
+                    <span class="error-message" id="phoneError"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="interest">Quan tâm đến</label>
+                    <select id="interest" name="interest">
+                        <option value="">Chọn lĩnh vực</option>
+                        <option value="frontend">Frontend Development</option>
+                        <option value="backend">Backend Development</option>
+                        <option value="fullstack">Full-stack Development</option>
+                        <option value="mobile">Mobile Development</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Tin nhắn</label>
+                    <textarea id="message" name="message" rows="4" placeholder="Chia sẻ mục tiêu học tập của bạn..."></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn">Đăng ký</button>
+            </form>
+            
+            <div id="successMessage" class="success-message" style="display: none;">
+                <h3>Đăng ký thành công! 🎉</h3>
+                <p>Cảm ơn bạn đã quan tâm. Tôi sẽ liên hệ sớm nhất có thể.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 MyPortfolio. Made with ❤️ for learning web development.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

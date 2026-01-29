@@ -1,0 +1,136 @@
+Subject: Grade Update Notification - {{subject}}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade Update Notification</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            background-color: #8b5cf6;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px 8px 0 0;
+        }
+        .content {
+            background-color: #faf5ff;
+            padding: 30px;
+            border-radius: 0 0 8px 8px;
+        }
+        .grade-box {
+            background-color: white;
+            border: 2px solid #8b5cf6;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        .grade-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #8b5cf6;
+            margin: 10px 0;
+        }
+        .gpa-section {
+            background-color: #e0e7ff;
+            border-radius: 6px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e5e7eb;
+            color: #6b7280;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>📊 Grade Update</h1>
+    </div>
+    
+    <div class="content">
+        <h2>Hello {{capitalize studentName}},</h2>
+        
+        <p>Your grade has been updated for the following course:</p>
+        
+        <div class="grade-box">
+            <h3>{{subject}}</h3>
+            <div class="grade-value">{{grade}}</div>
+            <p>Updated on {{formatDate updateDate 'DD/MM/YYYY'}}</p>
+        </div>
+        
+        <div class="gpa-section">
+            <h3>📈 Academic Standing</h3>
+            <table style="width: 100%; border-collapse: collapse;">
+                <tr>
+                    <td style="padding: 8px 0; font-weight: bold;">Current GPA:</td>
+                    <td style="padding: 8px 0; text-align: right;">{{gpa}}</td>
+                </tr>
+                <tr>
+                    <td style="padding: 8px 0; font-weight: bold;">Academic Status:</td>
+                    <td style="padding: 8px 0; text-align: right;">
+                        {{#ifEquals academicStatus 'Honor Roll'}}
+                            🏆 {{academicStatus}}
+                        {{else}}
+                            {{academicStatus}}
+                        {{/ifEquals}}
+                    </td>
+                </tr>
+            </table>
+        </div>
+        
+        {{#if comments}}
+        <div style="background-color: #fef3c7; border-left: 4px solid #f59e0b; padding: 15px; margin: 20px 0;">
+            <h4>💬 Instructor Comments:</h4>
+            <p>{{comments}}</p>
+        </div>
+        {{/if}}
+        
+        <h3>📚 Academic Resources</h3>
+        <ul>
+            <li>Review your complete transcript in the student portal</li>
+            <li>Schedule a meeting with your academic advisor</li>
+            <li>Access tutoring services if you need additional support</li>
+            <li>Explore study groups and peer learning opportunities</li>
+        </ul>
+        
+        {{#if (lt gpa 2.0)}}
+        <div style="background-color: #fee2e2; border: 1px solid #fca5a5; border-radius: 6px; padding: 15px; margin: 20px 0;">
+            <h4>⚠️ Academic Support Available</h4>
+            <p>Your current GPA indicates you may benefit from additional academic support. Please consider:</p>
+            <ul>
+                <li>Meeting with your academic advisor</li>
+                <li>Utilizing campus tutoring services</li>
+                <li>Attending study skills workshops</li>
+                <li>Exploring time management resources</li>
+            </ul>
+        </div>
+        {{/if}}
+        
+        <p>Keep up the great work! If you have any questions about your grade or need academic support, please don't hesitate to reach out to your instructor or academic advisor.</p>
+        
+        <p>Best regards,<br>
+        The Academic Affairs Office<br>
+        Student Management System</p>
+    </div>
+    
+    <div class="footer">
+        <p>This grade update was sent to {{to}} for academic record purposes.</p>
+        <p>Log in to your student portal for complete academic information.</p>
+    </div>
+</body>
+</html>
